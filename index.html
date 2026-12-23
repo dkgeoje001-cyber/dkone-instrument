@@ -1016,6 +1016,27 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
 .wk-tbl .c-miss{display:inline-block;margin-bottom:2px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:900;background:#fde8e8;color:#a32626}
 .wk-tbl .c-act{display:inline-block;margin-bottom:2px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:900;background:#e7f6ec;color:#1d6b38}
 </style>
+<style>
+/* ===== 담당자 연락망 (디케이원 2026-12-23) ===== */
+.module-contacts{background:#2f5d7c;color:#fff}
+#ctSearch{margin:10px 0 2px}
+.ct-org{margin:16px 0 6px;font-size:15px;font-weight:900;color:#16324f;display:flex;align-items:center;gap:8px}
+.ct-org span{font-size:12px;font-weight:700;color:#6b7a89}
+.ct-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #dbe2e8;border-radius:10px;background:#fff;margin-bottom:8px}
+.ct-main{flex:1;min-width:0}
+.ct-name{font-size:16px;font-weight:800;color:#1f2933;word-break:keep-all}
+.ct-role{margin-left:6px;padding:2px 7px;border-radius:999px;background:#e8eef4;color:#16324f;font-size:12px;font-weight:800;white-space:nowrap}
+.ct-note{margin-top:3px;font-size:13px;color:#64748b;line-height:1.45;word-break:break-word}
+.ct-call{flex:none;display:inline-flex;align-items:center;gap:5px;padding:10px 12px;border-radius:9px;background:#1d6b38;color:#fff;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.ct-call.none{background:#e5e7eb;color:#6b7280}
+.ct-act{display:flex;gap:6px;margin-top:8px}
+.ct-act button{width:auto;margin:0;padding:6px 10px;font-size:12px;border-radius:7px;border:1px solid #cfd8df;background:#fff;color:#334155;font-weight:800}
+.ct-act button.del{color:#a32626;border-color:#f0b4b4}
+.ct-empty{padding:26px 8px;text-align:center;color:#64748b;font-size:14px}
+.ct-form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.ct-item{flex-wrap:wrap}.ct-call{width:100%;justify-content:center}}
+body.guest-mode #ctAddBtn,body.guest-mode .ct-act{display:none!important}
+</style>
 </head>
 <body>
 
@@ -1091,15 +1112,12 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
     <div id="pwWarn" class="pw-warn hidden">⚠ 지금 초기 비밀번호를 쓰고 있습니다. 다른 사람이 내 이름으로 들어오지 못하게 비밀번호를 바꿔 주세요.<br><button id="pwWarnBtn" type="button">지금 비밀번호 바꾸기</button></div>
     <div id="aiAsk" class="ai-ask">
       <div class="ai-ask-head"><span class="ai-ask-title">🤖 AI 질문하기</span><span class="ai-ask-sub">앱에 등록된 DATA로만 답합니다</span></div>
-      <div class="ai-ask-row"><input id="aiAskInput" type="text" placeholder="예: 2581호선 미비작업 알려줘" autocomplete="off" enterkeyhint="send"><button id="aiAskBtn" type="button">질문</button></div>
+      <div class="ai-ask-row"><input id="aiAskInput" type="text" placeholder="예: 미비작업 알려줘" autocomplete="off" enterkeyhint="send"><button id="aiAskBtn" type="button">질문</button></div>
       <div class="ai-ask-chips">
-        <button type="button" data-ai-q="2581호선 미비작업 알려줘">2581호선 미비작업</button>
-        <button type="button" data-ai-q="공정현황 알려줘">공정현황</button>
         <button type="button" data-ai-q="우선순위작업 알려줘">우선순위작업</button>
-        <button type="button" data-ai-q="2581호선 일정 알려줘">호선 일정</button>
+        <button type="button" data-ai-q="블록일정 알려줘">블록일정</button>
+        <button type="button" data-ai-q="미비작업 알려줘">미비작업</button>
         <button type="button" data-ai-q="이번주 주간계획 알려줘">이번주 계획</button>
-        <button type="button" data-ai-q="오늘 일일작업 알려줘">오늘 작업</button>
-        <button type="button" data-ai-q="불출중 자재 알려줘">불출중 자재</button>
         <button type="button" data-ai-q="도움말">무엇을 물어볼 수 있나요?</button>
       </div>
       <div id="aiAskAnswer" class="ai-ask-answer hidden">
@@ -1144,10 +1162,10 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
           </button>
           <button id="openPriorityBtn" class="module-btn module-priority" type="button">
             <span class="module-name">우선작업순위</span>
-            <span class="module-sub">PE 블록 · L/C · S/T · D/L 일정</span>
+            <span class="module-sub">블록 일정</span>
           </button>
           <!-- 11-30: 생산안전관리(지금은 VLCC TK 발빠짐 조치, 나중에 LPG C/HOLD 라스탄 시공 완료 사진) -->
-          <button id="openTkBtn" class="module-btn module-tk" type="button">
+          <button id="openTkBtn" class="module-btn module-tk hidden" type="button" style="display:none" tabindex="-1" aria-hidden="true">
             <span class="module-name">생산안전관리</span>
             <span class="module-sub">TK 발빠짐 조치 · 완료 사진</span>
           </button>
@@ -1192,15 +1210,11 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
       </div>
 
       <div class="dashboard-section">
-        <div class="dashboard-section-title">4. 안전관리</div>
+        <div class="dashboard-section-title">4. 기타사항</div>
         <div class="dashboard-grid">
-          <button class="module-btn module-dev" disabled>
-            <span class="module-name">BMSW</span>
-            <span class="module-sub">개발중</span>
-          </button>
-          <button class="module-btn module-dev" disabled>
-            <span class="module-name">S등급 작업</span>
-            <span class="module-sub">개발중</span>
+          <button id="openContactsBtn" class="module-btn module-contacts" type="button">
+            <span class="module-name">담당자 연락망</span>
+            <span class="module-sub">삼성중공업 계장 지도사 등 연락처</span>
           </button>
         </div>
       </div>
@@ -1330,6 +1344,37 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
       </div>
     </div>
   </section>
+</div>
+<div id="contactsApp" class="container hidden">
+  <div id="ctFormCard" class="card hidden">
+    <h2 id="ctFormTitle">연락처 추가</h2>
+    <label for="ctOrg">소속</label><input id="ctOrg" maxlength="40" placeholder="예: 삼성중공업 계장" list="ctOrgList" autocomplete="off"><datalist id="ctOrgList"></datalist>
+    <div class="ct-form-row">
+      <div><label for="ctRole">직책 · 담당</label><input id="ctRole" maxlength="40" placeholder="예: 지도사" autocomplete="off"></div>
+      <div><label for="ctName">이름</label><input id="ctName" maxlength="30" placeholder="이름" autocomplete="off"></div>
+    </div>
+    <label for="ctPhone">전화번호</label><input id="ctPhone" type="tel" inputmode="tel" maxlength="20" placeholder="예: 010-1234-5678" autocomplete="off">
+    <label for="ctNote">비고</label><input id="ctNote" maxlength="80" placeholder="예: 블록 일정 · 자재 입고 문의" autocomplete="off">
+    <label for="ctOrder">표시 순서 (작을수록 위)</label><input id="ctOrder" type="number" inputmode="numeric" min="0" max="999" value="0">
+    <div class="board-form-actions">
+      <button id="ctCancelBtn" class="secondary" type="button">취소</button>
+      <button id="ctSaveBtn" class="primary" type="button">저장</button>
+    </div>
+    <div id="ctFormStatus" class="status"></div>
+  </div>
+  <div class="card">
+    <div class="section-heading board-heading">
+      <h2>담당자 연락망</h2>
+      <div class="board-heading-actions">
+        <button id="ctAddBtn" class="board-write-btn hidden" type="button">연락처 추가</button>
+        <button id="ctRefreshBtn" class="refresh" type="button">새로고침</button>
+      </div>
+    </div>
+    <div class="hint">업무로 연락할 담당자 목록입니다. 전화번호를 누르면 바로 전화가 걸립니다. 추가 · 수정 · 삭제는 관리자 모드에서만 할 수 있습니다.</div>
+    <input id="ctSearch" type="search" placeholder="이름 · 소속 · 직책으로 찾기" autocomplete="off">
+    <div id="ctStatus" class="status"></div>
+    <div id="ctList"></div>
+  </div>
 </div>
 <div id="weeklyApp" class="container hidden">
   <div class="tabs" style="grid-template-columns:repeat(2,1fr)">
@@ -2049,7 +2094,7 @@ async function nameToSyntheticEmail(name){
   return `u_${hex.slice(0,40)}@dkone-app.com`;
 }
 
-function hideAllMain(){authScreen.classList.add("hidden");moduleHome.classList.add("hidden");scheduleApp.classList.add("hidden");$("productionDashboardApp")?.classList.add("hidden");$("boardApp")?.classList.add("hidden");$("materialApp")?.classList.add("hidden");$("equipCardApp")?.classList.add("hidden");$("tkApp")?.classList.add("hidden");$("weeklyApp")?.classList.add("hidden");$("priorityApp")?.classList.add("hidden");if($("matSheet")&&!$("matSheet").classList.contains("hidden"))closeMaterialSheet();bhdApp.classList.add("hidden");requestApp.classList.add("hidden");myWorkApp.classList.add("hidden")}
+function hideAllMain(){authScreen.classList.add("hidden");moduleHome.classList.add("hidden");scheduleApp.classList.add("hidden");$("productionDashboardApp")?.classList.add("hidden");$("boardApp")?.classList.add("hidden");$("materialApp")?.classList.add("hidden");$("equipCardApp")?.classList.add("hidden");$("tkApp")?.classList.add("hidden");$("contactsApp")?.classList.add("hidden");$("weeklyApp")?.classList.add("hidden");$("priorityApp")?.classList.add("hidden");if($("matSheet")&&!$("matSheet").classList.contains("hidden"))closeMaterialSheet();bhdApp.classList.add("hidden");requestApp.classList.add("hidden");myWorkApp.classList.add("hidden")}
 function updateHeader(){
   $("userBadge").textContent=isAdmin?`관리자 · ${currentUserName||"관리자"}`:isGuest?`게스트 · 조회 전용`:currentUserName;
   $("userBadge").className=isAdmin?"user-badge admin":isGuest?"user-badge guest":"user-badge";
@@ -4363,7 +4408,7 @@ function renderPrioritySummary(gcShip){
 }
 function renderPriority(){
   const ships=prShips(),order=new Map(ships.map((s,i)=>[normalizeName(s.ship_no),i]));
-  const allRows=[...prRows.map(r=>({...prRowInfo(r),kind:"pe"})),...prMilestoneItems()];
+  const allRows=prRows.map(r=>({...prRowInfo(r),kind:"pe"}));   /* 디케이원: 블록까지만(호선 절점 L/C · S/T · D/L 은 표시하지 않음) */
   const rows=allRows.filter(prInWindow),farN=allRows.length-rows.length;   /* D-40 밖 · 날짜 없음은 숨김 */
   const byShip=new Map();rows.forEach(r=>{if(!byShip.has(r.ship_no))byShip.set(r.ship_no,{ship_type:r.ship_type,ship_no:r.ship_no})});
   const typeRank=t=>{const i=SHIP_TYPES.indexOf(t);return i<0?99:i};
@@ -7479,8 +7524,74 @@ $("fieldAddBanner").onclick=()=>fieldOpenList();$("fieldAddBanner").onkeydown=e=
 $("refreshMyWorkBtn").onclick=loadMyWork;
 
 /* ---------- 브라우저 뒤로가기 ---------- */
-async function renderHistoryState(state){const t=state||{screen:"auth"};if(t.screen!=="image")hideImageModalOnly();if(t.screen!=="log"&&t.screen!=="image")hideHistoryModalOnly();if(t.screen==="auth"){showAuth();return}if(t.admin){if(!await checkCurrentUserAdmin()){showAuth();replaceState({screen:"auth"});return}isAdmin=true;currentUserName="관리자"}showHeader();if(t.screen==="home"){showHome(false);return}if(t.screen==="mywork"){showMyWork(false);return}if(t.screen==="schedule-tab"){showScheduleTab(t.tab||"register");setScheduleMissingMode(!!t.missing);if(t.missing&&$("scheduleMissingPanel").classList.contains("hidden"))openMissingPanel();return}if(t.screen==="production-dashboard"){showProductionDashboard(false);return}if(t.screen==="weekly"){showWeekly(t.tab||"input",false);return}if(t.screen==="priority"){showPriority(t.tab||"pe",false);return}if(t.screen==="board"){showBoard(false);return}if(t.screen==="material"){showMaterial(t.tab||"out",false);return}if(t.screen==="equip-cards"){showEquipCards(t.tab||"cards",false);return}if(t.screen==="tk"){showTk(false);return}if(t.screen==="equip-card"){showEquipCard(t.id,false);return}if(t.screen==="equip-register"){showEquipRegister(false);return}if(t.screen==="bhd-tab"){showBhdTab(t.tab||"register");return}if(t.screen==="bhd-edit"){const r=await fetchRecordById(t.recordId);if(r)await loadForEdit(r,false);else showBhdTab("list");return}if(t.screen==="bhd-detail"){const r=await fetchRecordById(t.recordId);if(r)await renderRecordDetail(r,false);else showBhdTab("list");return}if(t.screen==="request-tab"){showRequestTab(t.tab||"register");return}if(t.screen==="request-detail"){const r=await fetchRequestById(t.recordId);if(r)await renderRequestDetail(r,false);else showRequestTab("list");return}if(t.screen==="log"){const r=await fetchRecordById(t.recordId);if(r)await openHistoryModal(r,Number(t.logIndex||0),false);return}if(t.screen==="image"){showImageModalOnly(t.url,t.filename||"DKONE-photo.jpg",!!t.mirror)}}
+async function renderHistoryState(state){const t=state||{screen:"auth"};if(t.screen!=="image")hideImageModalOnly();if(t.screen!=="log"&&t.screen!=="image")hideHistoryModalOnly();if(t.screen==="auth"){showAuth();return}if(t.admin){if(!await checkCurrentUserAdmin()){showAuth();replaceState({screen:"auth"});return}isAdmin=true;currentUserName="관리자"}showHeader();if(t.screen==="home"){showHome(false);return}if(t.screen==="mywork"){showMyWork(false);return}if(t.screen==="schedule-tab"){showScheduleTab(t.tab||"register");setScheduleMissingMode(!!t.missing);if(t.missing&&$("scheduleMissingPanel").classList.contains("hidden"))openMissingPanel();return}if(t.screen==="production-dashboard"){showProductionDashboard(false);return}if(t.screen==="weekly"){showWeekly(t.tab||"input",false);return}if(t.screen==="priority"){showPriority(t.tab||"pe",false);return}if(t.screen==="board"){showBoard(false);return}if(t.screen==="material"){showMaterial(t.tab||"out",false);return}if(t.screen==="equip-cards"){showEquipCards(t.tab||"cards",false);return}if(t.screen==="contacts"){showContacts(false);return}if(t.screen==="tk"){showTk(false);return}if(t.screen==="equip-card"){showEquipCard(t.id,false);return}if(t.screen==="equip-register"){showEquipRegister(false);return}if(t.screen==="bhd-tab"){showBhdTab(t.tab||"register");return}if(t.screen==="bhd-edit"){const r=await fetchRecordById(t.recordId);if(r)await loadForEdit(r,false);else showBhdTab("list");return}if(t.screen==="bhd-detail"){const r=await fetchRecordById(t.recordId);if(r)await renderRecordDetail(r,false);else showBhdTab("list");return}if(t.screen==="request-tab"){showRequestTab(t.tab||"register");return}if(t.screen==="request-detail"){const r=await fetchRequestById(t.recordId);if(r)await renderRequestDetail(r,false);else showRequestTab("list");return}if(t.screen==="log"){const r=await fetchRecordById(t.recordId);if(r)await openHistoryModal(r,Number(t.logIndex||0),false);return}if(t.screen==="image"){showImageModalOnly(t.url,t.filename||"DKONE-photo.jpg",!!t.mirror)}}
 addEventListener("popstate",e=>{updateAppBackButton();renderHistoryState(e.state)});
+
+/* ===== 담당자 연락망 (디케이원 2026-12-23) =====
+   표 contact_directory: 한 줄 = 한 사람(소속 · 직책 · 이름 · 전화번호 · 비고 · 표시 순서).
+   조회는 로그인한 사람 전원, 추가 · 수정 · 삭제는 관리자만(DB 정책도 같음). 전화번호를 누르면 전화 앱이 열린다. */
+const CONTACT_TABLE="contact_directory";
+let ctRows=[],ctEditId=null,ctLoadSeq=0;
+const ctCanEdit=()=>isAdmin&&!isGuest;
+function ctTel(p){return String(p||"").replace(/[^0-9+]/g,"")}
+function ctSchemaMessage(error){const text=`${error?.code||""} ${error?.message||""}`;return /PGRST205|42P01|schema cache|does not exist/i.test(text)?"연락망 표가 아직 준비되지 않았습니다. 관리자에게 알려 주세요.":""}
+function showContacts(push=true){
+  hideAllMain();showHeader();$("contactsApp").classList.remove("hidden");
+  ctCloseForm();$("ctSearch").value="";$("ctAddBtn").classList.toggle("hidden",!ctCanEdit());
+  if(push)pushState({screen:"contacts",admin:isAdmin});
+  loadContacts();
+}
+async function loadContacts(){
+  const seq=++ctLoadSeq;$("ctStatus").textContent="불러오는 중...";
+  const {data,error}=await supabase.from(CONTACT_TABLE).select("id,org,role,name,phone,note,sort_order").order("sort_order",{ascending:true}).order("org",{ascending:true}).order("name",{ascending:true});
+  if(seq!==ctLoadSeq)return;
+  if(error){ctRows=[];$("ctList").innerHTML="";$("ctStatus").textContent=ctSchemaMessage(error)||("불러오지 못했습니다: "+error.message);return}
+  ctRows=data||[];$("ctStatus").textContent="";renderContacts();
+}
+function renderContacts(){
+  const kw=String($("ctSearch").value||"").trim().toLowerCase();
+  const rows=ctRows.filter(r=>!kw||[r.org,r.role,r.name,r.phone,r.note].some(v=>String(v||"").toLowerCase().includes(kw)));
+  $("ctOrgList").innerHTML=[...new Set(ctRows.map(r=>r.org).filter(Boolean))].map(o=>`<option value="${escapeHtml(o)}">`).join("");
+  const box=$("ctList");
+  if(!rows.length){box.innerHTML=`<div class="ct-empty">${ctRows.length?"찾는 연락처가 없습니다.":(ctCanEdit()?"등록된 연락처가 없습니다. [연락처 추가]로 등록하세요.":"등록된 연락처가 없습니다.")}</div>`;return}
+  const groups=new Map();rows.forEach(r=>{const k=r.org||"기타";if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)});
+  box.innerHTML=[...groups.entries()].map(([org,list])=>`<div class="ct-org">${escapeHtml(org)}<span>${list.length}명</span></div>`+list.map(r=>{const tel=ctTel(r.phone);return `<div class="ct-item"><div class="ct-main"><div class="ct-name">${escapeHtml(r.name||"")}${r.role?`<span class="ct-role">${escapeHtml(r.role)}</span>`:""}</div>${r.note?`<div class="ct-note">${escapeHtml(r.note)}</div>`:""}${ctCanEdit()?`<div class="ct-act"><button type="button" data-ct-edit="${escapeHtml(r.id)}">수정</button><button type="button" class="del" data-ct-del="${escapeHtml(r.id)}">삭제</button></div>`:""}</div>${tel?`<a class="ct-call" href="tel:${escapeHtml(tel)}">📞 ${escapeHtml(r.phone)}</a>`:`<span class="ct-call none">번호 없음</span>`}</div>`}).join("")).join("");
+  box.querySelectorAll("[data-ct-edit]").forEach(b=>b.onclick=()=>ctOpenForm(ctRows.find(r=>String(r.id)===b.dataset.ctEdit)));
+  box.querySelectorAll("[data-ct-del]").forEach(b=>b.onclick=()=>ctDelete(ctRows.find(r=>String(r.id)===b.dataset.ctDel)));
+}
+function ctOpenForm(row=null){
+  if(!ctCanEdit())return;
+  ctEditId=row?row.id:null;$("ctFormTitle").textContent=row?"연락처 수정":"연락처 추가";
+  $("ctOrg").value=row?.org||"";$("ctRole").value=row?.role||"";$("ctName").value=row?.name||"";$("ctPhone").value=row?.phone||"";$("ctNote").value=row?.note||"";$("ctOrder").value=row?String(row.sort_order??0):"0";
+  $("ctFormStatus").textContent="";$("ctFormCard").classList.remove("hidden");$("ctFormCard").scrollIntoView({block:"start"});
+}
+function ctCloseForm(){ctEditId=null;$("ctFormCard").classList.add("hidden");$("ctFormStatus").textContent=""}
+async function ctSave(){
+  if(!ctCanEdit())return;
+  const st=$("ctFormStatus"),org=$("ctOrg").value.trim(),name=$("ctName").value.trim(),phone=$("ctPhone").value.trim();
+  if(!org){st.textContent="소속을 입력하세요.";return}
+  if(!name){st.textContent="이름을 입력하세요.";return}
+  if(phone&&ctTel(phone).length<7){st.textContent="전화번호를 확인하세요.";return}
+  const row={org,role:$("ctRole").value.trim()||null,name,phone:phone||null,note:$("ctNote").value.trim()||null,sort_order:Math.max(0,Number.parseInt($("ctOrder").value,10)||0)};
+  const btn=$("ctSaveBtn");btn.disabled=true;st.textContent="저장 중...";
+  const res=ctEditId?await supabase.from(CONTACT_TABLE).update({...row,updated_at:new Date().toISOString()}).eq("id",ctEditId):await supabase.from(CONTACT_TABLE).insert({...row,author_name:currentUserName||null,created_by:currentUserId});
+  btn.disabled=false;
+  if(res.error){st.textContent="저장 실패: "+(ctSchemaMessage(res.error)||res.error.message);return}
+  ctCloseForm();await loadContacts();$("ctStatus").textContent="저장했습니다.";
+}
+async function ctDelete(row){
+  if(!row||!ctCanEdit())return;
+  if(!confirm(`[삭제] ${row.org||""} ${row.name||""}\n\n이 연락처를 삭제할까요?`))return;
+  const {error}=await supabase.from(CONTACT_TABLE).delete().eq("id",row.id);
+  if(error){alert("삭제 실패: "+error.message);return}
+  await loadContacts();$("ctStatus").textContent="삭제했습니다.";
+}
+$("openContactsBtn").onclick=()=>showContacts(true);
+$("ctRefreshBtn").onclick=loadContacts;
+$("ctAddBtn").onclick=()=>ctOpenForm(null);
+$("ctCancelBtn").onclick=ctCloseForm;
+$("ctSaveBtn").onclick=ctSave;
+$("ctSearch").addEventListener("input",renderContacts);
 
 /* ---------- 초기 실행 ---------- */
 async function initialize(){replaceState({screen:"auth"});$("workDate").value=localToday();setRows([],1);showAuth();const {data}=await supabase.auth.getSession();const session=data.session;if(!session)return;currentUserId=session.user.id;if(await checkCurrentUserAdmin()){isAdmin=true;currentUserName="관리자";startNotificationPolling();replaceState({screen:"home",admin:true});showHome(false);return}const name=await loadMyProfile(session.user.id);if(name){isAdmin=false;await applyGuestMode();currentUserName=name;pwCheck("daily");startNotificationPolling();replaceState({screen:"home",admin:false});showHome(false)}}
@@ -7564,9 +7675,9 @@ async function aiAnsMissing(q){
     if(asked)return `${asked}호선은 앱에 등록된 호선이 아닙니다.`;
     const type=aiFindType(q);
     const rows=ships.filter(x=>!type||x.ship_type===type).map(x=>{const all=aiLive([...x.stages.values()].flatMap(st=>[...st.items.values()]));return {x,left:all.filter(it=>(it.progress||0)<100).length,total:all.length}}).filter(r=>r.total);
-    if(!rows.length)return "조회할 호선이 없습니다.";
+    if(!rows.length)return "등록된 호선 · 작업이 없습니다. 호선 · 작업 목록(마스터)이 등록되면 미비작업을 알려 드립니다.";
     rows.sort((a,b)=>b.left-a.left);
-    return [`[호선별 미비작업 건수]${type?" "+type:""} · ${aiMD(localToday())} 기준`,...rows.map(r=>`· ${r.x.ship_no}(${r.x.ship_type||"-"}) 미비 ${r.left}건 / 전체 ${r.total}건`),"",'호선 번호를 넣어 물어보면 작업 목록을 알려 드립니다. 예: "2581호선 미비작업"'].join("\n");
+    return [`[호선별 미비작업 건수]${type?" "+type:""} · ${aiMD(localToday())} 기준`,...rows.map(r=>`· ${r.x.ship_no}(${r.x.ship_type||"-"}) 미비 ${r.left}건 / 전체 ${r.total}건`),"",'호선 번호를 넣어 물어보면 작업 목록을 알려 드립니다. 예: "(호선 번호)호선 미비작업"'].join("\n");
   }
   const stageOnly=aiFindStage(q,ship);
   const stages=[...ship.stages.values()].filter(st=>!stageOnly||st===stageOnly);
@@ -7602,7 +7713,7 @@ async function aiAnsProgress(q){
   const out=[`[공정현황]${type?" "+type:""} · ${aiMD(localToday())} 기준`,`호선 ${list.length}척 · 전체 공정률 ${aiPct(all.avg)} · 완료 ${all.done}/${all.total}건`];
   const groups=new Map();list.forEach(x=>{const t=x.ship_type||"기타";if(!groups.has(t))groups.set(t,[]);groups.get(t).push(x)});
   groups.forEach((arr,t)=>{out.push("",`■ ${t}`);arr.forEach(x=>{const s2=productionItemsStats([...x.stages.values()].flatMap(sg=>[...sg.items.values()]));if(s2.total)out.push(`· ${x.ship_no}: ${aiPct(s2.avg)} (완료 ${s2.done}/${s2.total}건)`)})});
-  out.push("",'호선별 STAGE 공정률은 "2581호선 공정현황"처럼 물어보세요.');
+  out.push("",'호선별 STAGE 공정률은 "(호선 번호)호선 공정현황"처럼 물어보세요.');
   return out.join("\n");
 }
 /* ③ 우선순위작업 */
@@ -7620,6 +7731,18 @@ async function aiAnsPriority(q){
   if(main.length)out.push("");
   main.slice(0,AI_LIMIT).forEach(r=>out.push(`· [${r["등급"]}] ${r["D-day"]} ${r["호선"]} ${r["구분"]} ${r["항목"]}${r["날짜"]?` (${aiMD(r["날짜"])})`:""}${r["비고"]?` — ${r["비고"]}`:""}`));
   return aiCut(out,main.length,"우선작업순위 화면").join("\n");
+}
+/* ④-0 블록 일정 (디케이원 2026-12-23): 진행 중인 블록을 PE FINISH(탑재) 빠른 순으로 */
+async function aiAnsBlocks(q){
+  const {data,error}=await fetchAllRows(()=>supabase.from(PRIORITY_TABLE).select("ship_type,ship_no,block,pe_start,pe_finish,note,done_at").is("done_at",null).order("pe_finish",{ascending:true}).order("ship_no",{ascending:true}).order("block",{ascending:true}));
+  if(error)throw error;
+  const today=localToday(),asked=(String(q).match(/\d{4}/)||[""])[0];
+  let rows=(data||[]).filter(r=>!r.pe_finish||productionDateOnly(r.pe_finish)>=today);
+  if(asked){const f=rows.filter(r=>String(r.ship_no||"").includes(asked));if(!f.length)return `${asked}호선으로 등록된 블록 일정이 없습니다.`;rows=f}
+  if(!rows.length)return "등록된 블록 일정이 없습니다. [우선작업순위]에서 [＋ PE 블록 추가]로 등록하면 여기에 나옵니다.";
+  const out=[`[블록 일정]${asked?" "+asked+"호선":""} · ${aiMD(today)} 기준 · ${rows.length}건`,""];
+  rows.slice(0,AI_LIMIT).forEach(r=>out.push(`· ${r.ship_no} ${r.block} — PE START ${aiMD(r.pe_start)} → PE FINISH ${aiMD(r.pe_finish)}${r.pe_finish?` (${aiDday(r.pe_finish)})`:" (미정)"}${r.note?` — ${r.note}`:""}`));
+  return aiCut(out,rows.length,"우선작업순위 화면").join("\n");
 }
 /* ④ 호선 일정(절점) */
 async function aiAnsDates(q){
@@ -7685,15 +7808,16 @@ const AI_GUIDE=[
   {k:/일일\s*작업|실적/,t:"일일작업 등록",a:"[생산통합지표]에서 호선 → STAGE → 작업을 누르면 등록 화면이 채워진 채로 열립니다.\n작업 인원(반장 이름 체크 또는 인원 수)과 공정률(%)을 적고 [일일작업 등록]을 누릅니다.\nSYSTEM 이 있는 작업은 SYSTEM 항목별로 공정률을 적습니다(100% 는 초록).\n본인이 등록한 기록은 [등록 목록]에서 수정 · 삭제할 수 있습니다."},
   {k:/주간\s*계획/,t:"주간계획 입력",a:"[주간계획입력] → [계획 입력]에서 다음 주 계획을 선종 → 호선 → STAGE → 구역 → 작업 순으로 고르고, 작업 요일 · 본 인원 · 지원 인원 · 비고를 적어 [주간계획 등록]을 누릅니다.\n[계획 목록]에서 주별 · 작성자별로 볼 수 있습니다."},
   {k:/생산\s*통합|지표|공정률\s*보는|공정률\s*확인/,t:"생산통합지표",a:"호선별 · STAGE별 공정률을 봅니다. 선종 → 호선을 고르면 STAGE 카드가 나오고, 카드를 누르면 작업별 공정률이 펼쳐집니다.\n작업을 누르면 그 작업의 일일작업 등록 화면으로 넘어갑니다."},
-  {k:/우선\s*작업|우선\s*순위|pe\s*블록|절점/i,t:"우선작업순위",a:"PE 블록과 절점(K/L · L/C · S/T · D/L)을 남은 날 기준으로 최긴급 · 긴급 · 보통 · 여유로 나눠 보여 줍니다.\nD-day 는 실제 날짜 7일 전(목표일) 기준이며, 앱에는 D-40 이내만 나옵니다."},
+  {k:/우선\s*작업|우선\s*순위|pe\s*블록|절점/i,t:"우선작업순위",a:"블록을 PE FINISH(탑재)까지 남은 날 기준으로 최긴급 · 긴급 · 보통 · 여유로 나눠 보여 줍니다.\nD-day 는 실제 날짜 7일 전(목표일) 기준이며, 앱에는 D-40 이내만 나옵니다. [＋ PE 블록 추가]로 블록 일정을 등록합니다."},
   {k:/자재|불출|반납|이력\s*카드/,t:"자재관리",a:"[자재관리대장]에서 자재를 골라 [불출 등록] · [반납 등록]을 합니다(반납 때 사진 필수).\n[자재이력카드]에서 점검 주기 · 고장 · 폐기 이력을 봅니다."},
   {k:/업무\s*요청|확인\s*요청|나의\s*업무/,t:"업무요청",a:"[업무요청등록]에서 담당자를 정해 현장 확인이나 작업을 요청합니다. 받은 요청과 처리 결과는 [나의 업무]와 🔔 알림에서 확인합니다."},
   {k:/게시판|공지/,t:"게시판",a:"첫 화면 위 [게시판(공지사항)]에서 공지를 보고, [전체보기]에서 전체 글을 봅니다."},
   {k:/결선|bhd/i,t:"결선작업관리",a:"[결선작업관리]에서 선결선 등록 · 후결선 작업조회 · 결선작업목록을 봅니다."},
+  {k:/연락망|연락처|전화\s*번호|담당자/,t:"담당자 연락망",a:"첫 화면 [기타사항] → [담당자 연락망]에서 소속별 담당자 연락처를 봅니다. 전화번호를 누르면 바로 전화가 걸립니다.\n추가 · 수정 · 삭제는 관리자 모드에서만 할 수 있습니다."},
   {k:/사용\s*설명서|매뉴얼/,t:"사용설명서",a:"사용설명서는 준비 중입니다. 사용 방법은 여기에서 물어보세요(예: 일일작업 등록 방법)."},
-  {k:/ai|질문/i,t:"AI 질문하기",a:"앱에 등록된 DATA만 조회해서 답합니다(외부 AI 를 쓰지 않아 사용료가 들지 않습니다).\n예: 2581호선 미비작업 · 공정현황 · LNG 공정현황 · 우선순위작업 · 2581호선 우선순위 · 2581호선 일정 · 이번주(다음주) 주간계획 · 오늘(어제) 일일작업 · 불출중 자재"}
+  {k:/ai|질문/i,t:"AI 질문하기",a:"앱에 등록된 DATA만 조회해서 답합니다(외부 AI 를 쓰지 않아 사용료가 들지 않습니다).\n예: 우선순위작업 · 블록일정 · 미비작업 · 이번주(다음주) 주간계획 · 오늘(어제) 일일작업 · 공정현황 · 불출중 자재"}
 ];
-const AI_HELP=["앱에 등록된 DATA에 대해서만 답할 수 있습니다. 이렇게 물어보세요.","","· 2581호선 미비작업 알려줘  (STAGE 도 가능: 2581호선 DOCK 미비작업)","· 공정현황 알려줘 / LNG 공정현황 / 2581호선 공정현황","· 우선순위작업 알려줘 / 2581호선 우선순위 / PE 블록 우선순위","· 2581호선 일정 (K/L · L/C · S/T · D/L)","· 이번주 주간계획 / 다음주 2581호선 주간계획","· 오늘 일일작업 / 어제 2581호선 일일작업 / 11/25 일일작업","· 불출중 자재 / 홍길동 불출 자재","· 사용 방법: 일일작업 등록 방법 · 주간계획 입력 방법 · 자재 반납 방법"].join("\n");
+const AI_HELP=["앱에 등록된 DATA에 대해서만 답할 수 있습니다. 이렇게 물어보세요.","","· 우선순위작업 알려줘","· 블록일정 알려줘","· 미비작업 알려줘  (호선 번호를 넣으면 작업 목록까지 · STAGE 도 가능)","· 이번주 주간계획 / 다음주 주간계획","· 오늘 일일작업 / 어제 일일작업 / 11/25 일일작업","· 공정현황 알려줘","· 불출중 자재 / 홍길동 불출 자재","· 사용 방법: 일일작업 등록 방법 · 주간계획 입력 방법 · 자재 반납 방법 · 연락망 보는 방법"].join("\n");
 async function aiAnswer(raw){
   const q=String(raw||"").trim();
   if(!q)return AI_HELP;
@@ -7701,13 +7825,15 @@ async function aiAnswer(raw){
   if(/방법|어떻게|사용법|하는\s*법|설명|안내|매뉴얼/.test(q)){const g=AI_GUIDE.find(x=>x.k.test(q));if(g)return `[${g.t}]\n${g.a}`}
   if(aiIsApplied(q))return aiClaude(q);   /* 12-03: 응용 질문은 AI 에게 */
   if(/미비|미완료|미결|남은\s*작업|잔여|안\s*된\s*작업|미착수|못\s*한/.test(q))return aiAnsMissing(q);
+  if(/(블록|블럭)\s*(일정|스케줄)/.test(q))return aiAnsBlocks(q);   /* 디케이원: 블록일정 */
   if(/우선|긴급|순위|pe\s*블록|블록/i.test(q))return aiAnsPriority(q);
   if(/주간|계획/.test(q))return aiAnsWeekly(q);
   if(/일일|실적|작업\s*내역|등록\s*내역/.test(q)||(/오늘|어제|그제|그저께|\d{1,2}\s*[\/월]\s*\d{1,2}/.test(q)&&/작업|등록|투입|인원|한\s*일|했/.test(q)))return aiAnsDaily(q);
   if(/자재|불출|반납|장비|공구/.test(q))return aiAnsLoans(q);
-  if(/일정|절점|k\/l|l\/c|s\/t|d\/l|인도|진수|착공|탑재/i.test(q))return aiAnsDates(q);
+  if(/절점|k\/l|l\/c|s\/t|d\/l|인도|진수|착공/i.test(q))return aiAnsDates(q);
+  if(/일정|스케줄|탑재/.test(q))return aiAnsBlocks(q);   /* 디케이원: 일정 = 블록 일정 */
   if(/공정|진행|진척|현황|퍼센트|%/.test(q))return aiAnsProgress(q);
-  if(/^\D*\d{4}\D*$/.test(q)&&/\d{4}/.test(q))return aiAnsProgress(q);   /* "2581호선" 만 적으면 공정현황 */
+  if(/^\D*\d{4}\D*$/.test(q)&&/\d{4}/.test(q))return aiAnsProgress(q);   /* 호선 번호만 적으면 공정현황 */
   return aiClaude(q);   /* 12-03: 정해진 질문이 아니면 앱 DATA 를 모아 AI(Claude)에게 */
 }
 let aiSeq=0,aiLastText="";
@@ -8158,7 +8284,7 @@ function execRenderAll(st,d,pr,pw){
   const lastDay=[...(d.daily||[])].reverse().find(x=>x.people>0);
   const cnt={};(pr||[]).forEach(r=>{cnt[r["등급"]]=(cnt[r["등급"]]||0)+1});
   let h=`<div class="ex-kpi"><div>전체 공정률<b>${exNum(avg)}%</b><small>완료 ${D.toLocaleString("ko-KR")} / ${T.toLocaleString("ko-KR")}건</small></div><div>미비작업<b>${left.toLocaleString("ko-KR")}건</b><small>${live.length}개 호선</small></div><div>최근 하루 투입<b>${lastDay?lastDay.people+"명":"-"}</b><small>${lastDay?aiMD(lastDay.d)+" 일일작업 기준":"등록 없음"}</small></div><div>불출중 자재<b>${d.loans?.open??0}건</b><small>7일 넘게 미반납 ${d.loans?.over7??0}건</small></div></div>`;
-  h+=`<div class="ex-card"><h3>우선순위 작업 (D-day 등급)</h3><div class="sub">PE 블록 · 절점을 목표일 기준으로 나눈 건수입니다.</div><div class="ex-grade">${[["최긴급","c"],["긴급","w"],["보통","g"],["인도지연","c"],["여유",""]].map(([g,c])=>`<div><span class="ex-st ${c}">${g}</span><b>${cnt[g]||0}</b></div>`).join("")}</div></div>`;
+  h+=`<div class="ex-card"><h3>우선순위 작업 (D-day 등급)</h3><div class="sub">블록을 목표일 기준으로 나눈 건수입니다.</div><div class="ex-grade">${[["최긴급","c"],["긴급","w"],["보통","g"],["인도지연","c"],["여유",""]].map(([g,c])=>`<div><span class="ex-st ${c}">${g}</span><b>${cnt[g]||0}</b></div>`).join("")}</div></div>`;
   const wk=d.weekly||[];
   h+=`<div class="ex-card"><h3>주별 계획 대비 실적 (연인원)</h3><div class="sub">연인원 = 요일마다 투입 인원을 더한 값. 계획은 주간계획, 실적은 일일작업 등록 기준입니다. 이번 주는 아직 진행 중입니다.</div><div class="ex-leg"><span>계획</span><span class="o">실적</span></div>${exWeeklySvg(wk)}</div>`;
   h+=`<div class="ex-card"><h3>하루 투입 인원 (최근 30일)</h3><div class="sub">일일작업에 이름이 올라간 인원(같은 사람은 1명). 막대에 손을 대면 날짜와 건수가 나옵니다.</div>${exDailySvg(d.daily||[])}</div>`;
