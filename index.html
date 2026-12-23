@@ -1037,6 +1037,64 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
 @media(max-width:420px){.ct-item{flex-wrap:wrap}.ct-call{width:100%;justify-content:center}}
 body.guest-mode #ctAddBtn,body.guest-mode .ct-act{display:none!important}
 </style>
+<style>
+/* ===== 블록 작업 (디케이원 2026-12-23) ===== */
+.module-block{background:#14532d;color:#fff}
+.bw-tabs{display:flex;gap:8px;margin:4px 0 8px}
+.bw-tabs button{flex:1;margin:0;padding:10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:900;font-size:15px}
+.bw-tabs button.on{background:#16324f;border-color:#16324f;color:#fff}
+.bw-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.bw-chips button{width:auto;margin:0;padding:7px 13px;border:1px solid #b9c7d6;border-radius:999px;background:#fff;color:#1b3a5c;font-weight:800;font-size:14px}
+.bw-chips button.on{background:#1b3a5c;color:#fff;border-color:#1b3a5c}
+.bw-card{display:block;width:100%;margin:0 0 10px;padding:12px 13px;text-align:left;border:1px solid #dbe2e8;border-left:6px solid #94a3b8;border-radius:12px;background:#fff;color:#1f2933}
+.bw-card.g1{border-left-color:#c00000}.bw-card.g2{border-left-color:#ed7d31}.bw-card.g3{border-left-color:#e3b505}.bw-card.g4{border-left-color:#2e9e5b}
+.bw-top{display:flex;align-items:center;gap:8px}
+.bw-top b{flex:1;font-size:17px;font-weight:900;min-width:0}
+.bw-top em{font-style:normal;font-size:17px;font-weight:900;color:#16324f}
+.bw-card.g1 .bw-top em{color:#c00000}.bw-card.g2 .bw-top em{color:#c2410c}
+.bw-badge{flex:none;padding:3px 9px;border-radius:999px;font-size:12.5px;font-weight:900;background:#e5e7eb;color:#4b5563;white-space:nowrap}
+.bw-badge.g1{background:#c00000;color:#fff}.bw-badge.g2{background:#ed7d31;color:#fff}.bw-badge.g3{background:#ffe699;color:#7f6000}.bw-badge.g4{background:#e2efda;color:#375623}
+.bw-sub{display:block;margin:5px 0 7px;font-size:13.5px;color:#52606d;font-weight:700}
+.bw-segs{display:flex;gap:3px;flex:1;min-width:54px}
+.bw-segs i{flex:1;height:8px;border-radius:4px;background:#d8dee6}
+.bw-segs i.d{background:#2e9e5b}.bw-segs i.p{background:#f0a500}
+.bw-next{display:block;margin-top:7px;font-size:14px;color:#334155;font-weight:700}
+.bw-next b{color:#16324f;font-weight:900}
+.bw-ship{margin:16px 0 8px;font-size:16px;font-weight:900;color:#16324f;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bw-ship span{font-size:12.5px;font-weight:700;color:#6b7a89}
+.bw-row{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 7px;padding:10px;text-align:left;border:1px solid #dbe2e8;border-radius:10px;background:#fff;color:#1f2933}
+.bw-row .n{flex:none;width:22px;height:22px;border-radius:50%;background:#e8eef4;color:#16324f;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.bw-row .m{flex:none;width:104px;min-width:0}.bw-row .m b{display:block;font-size:15px;font-weight:900;white-space:nowrap}
+.bw-row .m small{display:block;font-size:11.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw-row .c{flex:none;font-size:13px;font-weight:800;color:#475569}
+.bw-back{width:auto;margin:0 0 10px;padding:8px 13px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:800;font-size:14px}
+.bw-head{font-size:21px;font-weight:900;color:#16324f;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bw-loc{margin:2px 0 8px;font-size:13.5px;color:#52606d;font-weight:700}
+.bw-dls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.bw-dl{padding:5px 10px;border-radius:8px;background:#eef2f6;color:#334155;font-size:13px;font-weight:800}
+.bw-dl.past{color:#9aa5b1;text-decoration:line-through}.bw-dl.now{background:#16324f;color:#fff}
+.bw-note{margin:0 0 10px;font-size:13px;color:#64748b}
+.bw-step{border:1px solid #dbe2e8;border-radius:11px;background:#fff;margin-bottom:8px;overflow:hidden}
+.bw-step.open{border-color:#16324f}
+.bw-step-h{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:12px;border:0;border-radius:0;background:transparent;text-align:left;color:#1f2933}
+.bw-step-h .ic{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;background:#eef2f6;color:#94a3b8}
+.bw-step.d .ic{background:#2e9e5b;color:#fff}.bw-step.p .ic{background:#fde9bf;color:#92600a}
+.bw-step-h .m{flex:1;min-width:0}.bw-step-h .m b{display:block;font-size:16px;font-weight:900}.bw-step-h .m small{display:block;font-size:12.5px;color:#64748b;word-break:keep-all}
+.bw-step-h .s{flex:none;font-size:13px;font-weight:800;color:#94a3b8}
+.bw-step.d .bw-step-h .s{color:#1d6b38}.bw-step.p .bw-step-h .s{color:#92600a}
+.bw-panel{padding:0 12px 12px;border-top:1px dashed #dbe2e8}
+.bw-guide{margin:10px 0;padding-left:18px;font-size:13.5px;line-height:1.6;color:#334155}
+.bw-hist{margin:8px 0}
+.bw-log{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;color:#475569;border-bottom:1px solid #eef2f6}
+.bw-log span{flex:1;min-width:0;word-break:break-word}
+.bw-log button{flex:none;width:auto;margin:0;padding:4px 9px;font-size:12px;border-radius:7px;border:1px solid #f0b4b4;background:#fff;color:#a32626;font-weight:800}
+.bw-quick{display:flex;gap:8px;margin:10px 0 6px}
+.bw-quick button{flex:1;margin:0;padding:11px 6px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:900;font-size:15px}
+.bw-quick button.on{background:#16324f;border-color:#16324f;color:#fff}
+.bw-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bw-empty{padding:26px 8px;text-align:center;color:#64748b;font-size:14px}
+.bw-more{width:100%;margin:4px 0 0;padding:9px;border-radius:9px;border:1px dashed #cbd5e1;background:#f8fafc;color:#475569;font-weight:800;font-size:13.5px}
+</style>
 </head>
 <body>
 
@@ -1152,6 +1210,10 @@ body.guest-mode #ctAddBtn,body.guest-mode .ct-act{display:none!important}
         <!-- 11-20: 관리자에게만 — 현장에서 드롭다운에 새로 적은 구역 · 작업 · SYSTEM -->
         <div id="fieldAddBanner" class="fa-banner hidden" role="button" tabindex="0"><span id="fieldAddBannerN" class="fa-n">0</span><span>현장 추가 · 검토 대기<small>반장이 드롭다운에 새로 적은 구역 · 작업 · SYSTEM · CONT 기입</small></span><span class="fa-go">보기</span></div>
         <div class="dashboard-grid">
+          <button id="openBlockBtn" class="module-btn module-block" type="button">
+            <span class="module-name">블록 작업</span>
+            <span class="module-sub">호선별 순서 · 단계 체크</span>
+          </button>
           <button id="openProductionDashboardBtn" class="module-btn module-dashboard">
             <span class="module-name">생산통합지표</span>
             <span class="module-sub">호선 · STAGE별 공정률</span>
@@ -1162,7 +1224,7 @@ body.guest-mode #ctAddBtn,body.guest-mode .ct-act{display:none!important}
           </button>
           <button id="openPriorityBtn" class="module-btn module-priority" type="button">
             <span class="module-name">우선작업순위</span>
-            <span class="module-sub">블록 일정</span>
+            <span class="module-sub">기한 빠른 순 · 다음 할 일</span>
           </button>
           <!-- 11-30: 생산안전관리(지금은 VLCC TK 발빠짐 조치, 나중에 LPG C/HOLD 라스탄 시공 완료 사진) -->
           <button id="openTkBtn" class="module-btn module-tk hidden" type="button" style="display:none" tabindex="-1" aria-hidden="true">
@@ -1374,6 +1436,21 @@ body.guest-mode #ctAddBtn,body.guest-mode .ct-act{display:none!important}
     <input id="ctSearch" type="search" placeholder="이름 · 소속 · 직책으로 찾기" autocomplete="off">
     <div id="ctStatus" class="status"></div>
     <div id="ctList"></div>
+  </div>
+</div>
+<div id="blockApp" class="container hidden">
+  <div class="card">
+    <div class="section-heading board-heading">
+      <h2>블록 작업</h2>
+      <div class="board-heading-actions">
+        <button id="bwCsvBtn" class="board-write-btn hidden" type="button">기록 내려받기</button>
+        <button id="bwRefreshBtn" class="refresh" type="button">새로고침</button>
+      </div>
+    </div>
+    <div class="bw-tabs"><button type="button" data-bw-tab="prio">우선작업</button><button type="button" data-bw-tab="ship">호선별 순서</button></div>
+    <div id="bwHint" class="hint"></div>
+    <div id="bwStatus" class="status"></div>
+    <div id="bwBody"></div>
   </div>
 </div>
 <div id="weeklyApp" class="container hidden">
@@ -2094,7 +2171,7 @@ async function nameToSyntheticEmail(name){
   return `u_${hex.slice(0,40)}@dkone-app.com`;
 }
 
-function hideAllMain(){authScreen.classList.add("hidden");moduleHome.classList.add("hidden");scheduleApp.classList.add("hidden");$("productionDashboardApp")?.classList.add("hidden");$("boardApp")?.classList.add("hidden");$("materialApp")?.classList.add("hidden");$("equipCardApp")?.classList.add("hidden");$("tkApp")?.classList.add("hidden");$("contactsApp")?.classList.add("hidden");$("weeklyApp")?.classList.add("hidden");$("priorityApp")?.classList.add("hidden");if($("matSheet")&&!$("matSheet").classList.contains("hidden"))closeMaterialSheet();bhdApp.classList.add("hidden");requestApp.classList.add("hidden");myWorkApp.classList.add("hidden")}
+function hideAllMain(){authScreen.classList.add("hidden");moduleHome.classList.add("hidden");scheduleApp.classList.add("hidden");$("productionDashboardApp")?.classList.add("hidden");$("boardApp")?.classList.add("hidden");$("materialApp")?.classList.add("hidden");$("equipCardApp")?.classList.add("hidden");$("tkApp")?.classList.add("hidden");$("contactsApp")?.classList.add("hidden");$("blockApp")?.classList.add("hidden");$("weeklyApp")?.classList.add("hidden");$("priorityApp")?.classList.add("hidden");if($("matSheet")&&!$("matSheet").classList.contains("hidden"))closeMaterialSheet();bhdApp.classList.add("hidden");requestApp.classList.add("hidden");myWorkApp.classList.add("hidden")}
 function updateHeader(){
   $("userBadge").textContent=isAdmin?`관리자 · ${currentUserName||"관리자"}`:isGuest?`게스트 · 조회 전용`:currentUserName;
   $("userBadge").className=isAdmin?"user-badge admin":isGuest?"user-badge guest":"user-badge";
@@ -7524,7 +7601,7 @@ $("fieldAddBanner").onclick=()=>fieldOpenList();$("fieldAddBanner").onkeydown=e=
 $("refreshMyWorkBtn").onclick=loadMyWork;
 
 /* ---------- 브라우저 뒤로가기 ---------- */
-async function renderHistoryState(state){const t=state||{screen:"auth"};if(t.screen!=="image")hideImageModalOnly();if(t.screen!=="log"&&t.screen!=="image")hideHistoryModalOnly();if(t.screen==="auth"){showAuth();return}if(t.admin){if(!await checkCurrentUserAdmin()){showAuth();replaceState({screen:"auth"});return}isAdmin=true;currentUserName="관리자"}showHeader();if(t.screen==="home"){showHome(false);return}if(t.screen==="mywork"){showMyWork(false);return}if(t.screen==="schedule-tab"){showScheduleTab(t.tab||"register");setScheduleMissingMode(!!t.missing);if(t.missing&&$("scheduleMissingPanel").classList.contains("hidden"))openMissingPanel();return}if(t.screen==="production-dashboard"){showProductionDashboard(false);return}if(t.screen==="weekly"){showWeekly(t.tab||"input",false);return}if(t.screen==="priority"){showPriority(t.tab||"pe",false);return}if(t.screen==="board"){showBoard(false);return}if(t.screen==="material"){showMaterial(t.tab||"out",false);return}if(t.screen==="equip-cards"){showEquipCards(t.tab||"cards",false);return}if(t.screen==="contacts"){showContacts(false);return}if(t.screen==="tk"){showTk(false);return}if(t.screen==="equip-card"){showEquipCard(t.id,false);return}if(t.screen==="equip-register"){showEquipRegister(false);return}if(t.screen==="bhd-tab"){showBhdTab(t.tab||"register");return}if(t.screen==="bhd-edit"){const r=await fetchRecordById(t.recordId);if(r)await loadForEdit(r,false);else showBhdTab("list");return}if(t.screen==="bhd-detail"){const r=await fetchRecordById(t.recordId);if(r)await renderRecordDetail(r,false);else showBhdTab("list");return}if(t.screen==="request-tab"){showRequestTab(t.tab||"register");return}if(t.screen==="request-detail"){const r=await fetchRequestById(t.recordId);if(r)await renderRequestDetail(r,false);else showRequestTab("list");return}if(t.screen==="log"){const r=await fetchRecordById(t.recordId);if(r)await openHistoryModal(r,Number(t.logIndex||0),false);return}if(t.screen==="image"){showImageModalOnly(t.url,t.filename||"DKONE-photo.jpg",!!t.mirror)}}
+async function renderHistoryState(state){const t=state||{screen:"auth"};if(t.screen!=="image")hideImageModalOnly();if(t.screen!=="log"&&t.screen!=="image")hideHistoryModalOnly();if(t.screen==="auth"){showAuth();return}if(t.admin){if(!await checkCurrentUserAdmin()){showAuth();replaceState({screen:"auth"});return}isAdmin=true;currentUserName="관리자"}showHeader();if(t.screen==="home"){showHome(false);return}if(t.screen==="mywork"){showMyWork(false);return}if(t.screen==="schedule-tab"){showScheduleTab(t.tab||"register");setScheduleMissingMode(!!t.missing);if(t.missing&&$("scheduleMissingPanel").classList.contains("hidden"))openMissingPanel();return}if(t.screen==="production-dashboard"){showProductionDashboard(false);return}if(t.screen==="weekly"){showWeekly(t.tab||"input",false);return}if(t.screen==="priority"){showPriority(t.tab||"pe",false);return}if(t.screen==="board"){showBoard(false);return}if(t.screen==="material"){showMaterial(t.tab||"out",false);return}if(t.screen==="equip-cards"){showEquipCards(t.tab||"cards",false);return}if(t.screen==="block"){showBlock(t.tab,false,t.sel||"");return}if(t.screen==="contacts"){showContacts(false);return}if(t.screen==="tk"){showTk(false);return}if(t.screen==="equip-card"){showEquipCard(t.id,false);return}if(t.screen==="equip-register"){showEquipRegister(false);return}if(t.screen==="bhd-tab"){showBhdTab(t.tab||"register");return}if(t.screen==="bhd-edit"){const r=await fetchRecordById(t.recordId);if(r)await loadForEdit(r,false);else showBhdTab("list");return}if(t.screen==="bhd-detail"){const r=await fetchRecordById(t.recordId);if(r)await renderRecordDetail(r,false);else showBhdTab("list");return}if(t.screen==="request-tab"){showRequestTab(t.tab||"register");return}if(t.screen==="request-detail"){const r=await fetchRequestById(t.recordId);if(r)await renderRequestDetail(r,false);else showRequestTab("list");return}if(t.screen==="log"){const r=await fetchRecordById(t.recordId);if(r)await openHistoryModal(r,Number(t.logIndex||0),false);return}if(t.screen==="image"){showImageModalOnly(t.url,t.filename||"DKONE-photo.jpg",!!t.mirror)}}
 addEventListener("popstate",e=>{updateAppBackButton();renderHistoryState(e.state)});
 
 /* ===== 담당자 연락망 (디케이원 2026-12-23) =====
@@ -7592,6 +7669,202 @@ $("ctAddBtn").onclick=()=>ctOpenForm(null);
 $("ctCancelBtn").onclick=ctCloseForm;
 $("ctSaveBtn").onclick=ctSave;
 $("ctSearch").addEventListener("input",renderContacts);
+
+/* ===== 블록 작업 (디케이원 2026-12-23) =====
+   block_plan: 작업할 블록(호선 · 블록 · 순서 · 기한 d1 → d2 → d3). production_master: 블록마다 단계 목록(구역 = 블록, 작업구분 = 단계).
+   production_schedules: 단계 기록(한 번 저장할 때마다 한 줄, 덮어쓰지 않음). 단계 공정률 = 그 단계 기록 중 가장 높은 값, 100% = 완료.
+   기한: d1(올리기 · 세우기 · 탑재 전)이 지나면 d2(상위 PE 단위 기가 탑재), 그것도 지나면 d3(최종). 등급: 3일 이내 최긴급 · 7일 긴급 · 14일 보통 · 그 뒤 여유. */
+const BW_PLAN_TABLE="block_plan";
+const BW_GUIDE={
+  "자재":["블록 입고 · 올리기 일정 확인(임천건화)","태블릿 도면 · P&ID 확인","블록별 자재 입고 리스트 대조(Tube · Fitting · Gauge)","공구: 전동 드릴 + 리머 날 · 핸드 벤더 · 스트리퍼 · BY-Pass Hose · 난연 Cover · Plug"],
+  "포설":["뒤집기(턴오버) 전에 포설 — 뒤집힌 뒤에는 일이 크게 늘어남","양 끝은 1 m씩 여유","SUS Tube는 핸드 벤더로","멀티코어 피복은 스트리퍼로(칼 금지 · 날 깊이 조절 · Tube에 흠 금지)","끝단 Reamer는 안쪽만 · 미흡하면 A/S","위 · 아래 블록 연결부는 그룹별로 표시"],
+  "바인딩":["Tube 바인딩(고정)","Union은 꼭 필요한 곳에만, 여러 가닥이면 한곳에 몰지 않기"],
+  "Connection":["밸브(로컬) 쪽 · 캐비닛 쪽 연결 — 너무 세게 조이지 않기","Connection 직후 A/B Marking","밸브 쪽 BY-Pass 설치(Hose는 삼성 제공 · Ball Plug)","Hand Pump를 거치는 라인은 방향 주의"],
+  "검사":["Line Check: BY-Pass를 잡은 상태에서 A · B 라인 확인","결과 자료 작성 · 공유","Self Leak Test: 방법 회신 대기"],
+  "마무리":["Line Check 뒤 Connection 해체(오일 유입 방지)","밸브 쪽 난연 Cover","캐비닛 쪽은 원래 Plug(Cap)를 다시 끼움","Tube 끝단 마개(빗물 · 이물 방지)","누락 · 오작은 A/S"]
+};
+let bwPlan=[],bwSteps=new Map(),bwLogs=new Map(),bwTab="prio",bwShip="",bwSel="",bwOpenStep="",bwLoadSeq=0,bwLoadedAt=0,bwError="",bwShowDone=false;
+const bwKey=(ship,block)=>`${ship}|${block}`;
+const bwBase=wt=>String(wt||"").replace(/^\d+\s*/,"");
+const bwDay=d=>d?String(d).slice(0,10):"";
+const bwMD=d=>{if(!d)return "";const p=bwDay(d).split("-");return `${Number(p[1])}/${Number(p[2])}`};
+const bwDiff=(a,b)=>Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/86400000);
+function bwSchemaMessage(e){const t=`${e?.code||""} ${e?.message||""}`;return /PGRST205|42P01|schema cache|does not exist/i.test(t)?"블록 일정 표가 아직 준비되지 않았습니다. 관리자에게 알려 주세요.":""}
+async function bwLoad(force=false){
+  if(!force&&bwLoadedAt&&Date.now()-bwLoadedAt<15000)return;
+  const seq=++bwLoadSeq;
+  const [p,m,l]=await Promise.all([
+    supabase.from(BW_PLAN_TABLE).select("ship_type,ship_no,stage,block,seq,loc,kind,parent,recv_date,d1,d2,d3,days,note").eq("active",true).order("seq",{ascending:true}),
+    fetchAllRows(()=>supabase.from(MASTER_TABLE).select("id,ship_no,stage,area,work_type,work_method,sort_order,excluded,active").order("sort_order",{ascending:true}).order("id",{ascending:true})),
+    fetchAllRows(()=>supabase.from("production_schedules").select("id,ship_no,stage,area,work_type,work_method,progress_rate,manpower,note,work_date,author_name,created_by,created_at").order("created_at",{ascending:true}).order("id",{ascending:true}))
+  ]);
+  if(seq!==bwLoadSeq)return;
+  const err=p.error||m.error||l.error;
+  if(err){bwError=bwSchemaMessage(err)||("불러오지 못했습니다: "+(err.message||"오류"));bwPlan=[];bwSteps=new Map();bwLogs=new Map();bwLoadedAt=0;return}
+  bwError="";bwPlan=p.data||[];
+  const has=new Set(bwPlan.map(b=>bwKey(b.ship_no,b.block)));
+  bwSteps=new Map();
+  (m.data||[]).forEach(r=>{
+    if(r.active===false||r.excluded)return;
+    const k=bwKey(r.ship_no,r.area);if(!has.has(k))return;
+    if(!bwSteps.has(k))bwSteps.set(k,[]);
+    if(!bwSteps.get(k).some(x=>x.wt===r.work_type))bwSteps.get(k).push({wt:r.work_type,wm:r.work_method||""});
+  });
+  bwLogs=new Map();
+  (l.data||[]).forEach(r=>{
+    const k=`${r.ship_no}|${r.area}|${r.work_type}`;if(!bwLogs.has(k))bwLogs.set(k,{rate:0,list:[]});
+    const o=bwLogs.get(k),v=Number(r.progress_rate)||0;if(v>o.rate)o.rate=v;o.list.push(r);
+  });
+  bwLoadedAt=Date.now();
+}
+function bwInfo(b){
+  const k=bwKey(b.ship_no,b.block),today=localToday();
+  const steps=(bwSteps.get(k)||[]).map(x=>{const lg=bwLogs.get(`${k}|${x.wt}`);return {...x,rate:lg?Math.min(100,lg.rate):0,list:lg?lg.list:[]}});
+  const done=steps.filter(x=>x.rate>=100).length,next=steps.find(x=>x.rate<100)||null,complete=steps.length>0&&done===steps.length;
+  const cands=[[bwDay(b.d1),b.kind||"기한 전"],[bwDay(b.d2),`${b.parent||"상위 단위"} 탑재 전`],[bwDay(b.d3),b.stage==="B11VC"?"F/T 전":"E11VC 탑재 전"]];
+  const hit=cands.find(c=>c[0]&&c[0]>=today),due=hit?hit[0]:"",days=due?bwDiff(today,due):null;
+  const grade=complete?["gd","완료"]:!due?["g0","기한 지남"]:days<=3?["g1","최긴급"]:days<=7?["g2","긴급"]:days<=14?["g3","보통"]:["g4","여유"];
+  return {b,k,steps,done,next,complete,due,dueKind:hit?hit[1]:"",days,grade,late:!!(bwDay(b.d1)&&bwDay(b.d1)<today)};
+}
+function bwSegs(info){return `<span class="bw-segs">${info.steps.map(x=>`<i class="${x.rate>=100?"d":x.rate>0?"p":""}"></i>`).join("")}</span>`}
+function bwDText(info){return info.complete?"완료":info.days===null?"지남":info.days===0?"오늘":`D-${info.days}`}
+function bwCard(info){
+  const b=info.b,first=String(b.kind||"").replace(/\s*전$/,"");
+  const sub=[info.due?`${bwMD(info.due)} ${info.dueKind}`:"기한이 모두 지남",info.late&&info.dueKind!==b.kind?`${first} ${bwMD(b.d1)} 지남`:"",b.days?`소요 ${b.days}일`:""].filter(Boolean).join(" · ");
+  return `<button type="button" class="bw-card ${info.grade[0]}" data-bw-open="${escapeHtml(info.k)}"><span class="bw-top"><span class="bw-badge ${info.grade[0]}">${info.grade[1]}</span><b>${escapeHtml(b.ship_no)} · ${escapeHtml(b.block)}</b><em>${bwDText(info)}</em></span><span class="bw-sub">${escapeHtml(sub)}</span>${bwSegs(info)}<span class="bw-next">진행 ${info.done}/${info.steps.length}${info.next?` · 다음 할 일 <b>${escapeHtml(info.next.wt)}</b>`:""}</span></button>`;
+}
+function bwStepPanel(info,x){
+  const special=info.b.block==="T11GC"||info.b.block==="E11VC 전체",guide=special?[]:(BW_GUIDE[bwBase(x.wt)]||[]),today=localToday();
+  const hist=x.list.slice(-3).reverse().map(r=>`<div class="bw-log"><span>${bwMD(r.work_date)} · ${escapeHtml(r.author_name||"")} · ${Math.round(Number(r.progress_rate)||0)}%${r.manpower?` · ${r.manpower}명`:""}${r.note?` · ${escapeHtml(r.note)}`:""}</span>${!isGuest&&(isAdmin||r.created_by===currentUserId)?`<button type="button" data-bw-del="${escapeHtml(r.id)}">삭제</button>`:""}</div>`).join("");
+  const v=Math.round(x.rate/10)*10;
+  const form=isGuest?"":`<div class="bw-form"><div class="bw-quick"><button type="button" data-bw-rate="50">진행 중 50%</button><button type="button" data-bw-rate="100">완료 100%</button></div><label for="bwRate">공정률 <b id="bwRateOut">${v}%</b></label><input id="bwRate" type="range" min="0" max="100" step="10" value="${v}"><div class="bw-two"><div><label for="bwMen">인원 (명)</label><input id="bwMen" type="number" inputmode="numeric" min="1" max="99" value="1"></div><div><label for="bwDate">작업일</label><input id="bwDate" type="date" value="${today}" max="${today}"></div></div><label for="bwNote">비고</label><input id="bwNote" maxlength="120" autocomplete="off" placeholder="예: P쪽 2라인 남음"><button id="bwSaveBtn" class="primary" type="button">기록 저장</button><div id="bwFormStatus" class="status"></div></div>`;
+  return `<div class="bw-panel">${guide.length?`<ul class="bw-guide">${guide.map(g=>`<li>${escapeHtml(g)}</li>`).join("")}</ul>`:""}${hist?`<div class="bw-hist">${hist}</div>`:""}${form}</div>`;
+}
+function bwDetail(info){
+  const b=info.b,today=localToday();
+  let dl=[["입고",bwDay(b.recv_date)],[String(b.kind||"1차 기한").replace(/\s*전$/,""),bwDay(b.d1)],[b.parent?`${b.parent} 탑재`:"",bwDay(b.d2)],[b.stage==="B11VC"?"F/T":"E11VC 탑재",bwDay(b.d3)]];
+  if(b.d1&&b.d3&&bwDay(b.d1)===bwDay(b.d3))dl.splice(1,1);
+  dl=dl.filter(x=>x[0]&&x[1]);
+  const steps=info.steps.map(x=>{
+    const open=bwOpenStep===x.wt,last=x.list[x.list.length-1];
+    const state=x.rate>=100?`완료${last?" · "+bwMD(last.work_date):""}`:x.rate>0?`진행 ${Math.round(x.rate)}%`:"아직";
+    return `<div class="bw-step ${x.rate>=100?"d":x.rate>0?"p":""}${open?" open":""}"><button type="button" class="bw-step-h" data-bw-step="${escapeHtml(x.wt)}"><span class="ic">${x.rate>=100?"✓":x.rate>0?"◐":"○"}</span><span class="m"><b>${escapeHtml(x.wt)}</b><small>${escapeHtml(x.wm)}</small></span><span class="s">${state}</span></button>${open?bwStepPanel(info,x):""}</div>`;
+  }).join("");
+  return `<button type="button" class="bw-back" data-bw-back>← 목록으로</button><div class="bw-head">${escapeHtml(b.ship_no)} · ${escapeHtml(b.block)}<span class="bw-badge ${info.grade[0]}">${info.grade[1]}${info.complete||info.days===null?"":" · "+bwDText(info)}</span></div><div class="bw-loc">${escapeHtml(b.loc||"")}${b.days?` · 계장 소요 ${b.days}일`:""} · 진행 ${info.done}/${info.steps.length}</div><div class="bw-dls">${dl.map(x=>`<span class="bw-dl${x[1]===info.due?" now":x[1]<today?" past":""}">${escapeHtml(x[0])} ${bwMD(x[1])}</span>`).join("")}</div>${b.note?`<div class="bw-note">${escapeHtml(b.note)}</div>`:""}${steps||`<div class="bw-empty">이 블록의 단계가 등록되지 않았습니다.</div>`}`;
+}
+function bwRender(){
+  const body=$("bwBody"),hint=$("bwHint");
+  document.querySelectorAll("#blockApp [data-bw-tab]").forEach(t=>t.classList.toggle("on",t.dataset.bwTab===bwTab));
+  $("bwCsvBtn").classList.toggle("hidden",!(isAdmin&&!isGuest));
+  if(bwError){body.innerHTML="";hint.textContent="";$("bwStatus").textContent=bwError;return}
+  if(!bwPlan.length){body.innerHTML=`<div class="bw-empty">등록된 블록 일정이 없습니다.</div>`;hint.textContent="";return}
+  const infos=bwPlan.map(bwInfo),sel=bwSel?infos.find(i=>i.k===bwSel):null;
+  if(sel){
+    hint.textContent=isGuest?"단계를 누르면 할 일과 기록이 보입니다.":"단계를 누르면 할 일이 보입니다. 공정률 · 인원을 적고 [기록 저장]을 누르세요. 100%면 완료입니다.";
+    body.innerHTML=bwDetail(sel);
+  }else if(bwTab==="ship"){
+    hint.textContent="호선마다 작업 순서대로입니다. 블록을 누르면 단계 체크 화면이 열립니다.";
+    const groups=new Map();infos.forEach(i=>{if(!groups.has(i.b.ship_no))groups.set(i.b.ship_no,[]);groups.get(i.b.ship_no).push(i)});
+    body.innerHTML=[...groups.entries()].map(([ship,list])=>{
+      const e=list.find(i=>i.b.stage==="E11VC"&&i.b.d3)||list[0];
+      return `<div class="bw-ship">${escapeHtml(ship)}호선<span>${e.b.stage==="E11VC"?"E11VC 탑재":"B11VC F/T"} ${bwMD(e.b.d3)} · 완료 ${list.filter(i=>i.complete).length}/${list.length}</span></div>`+list.map((i,n)=>`<button type="button" class="bw-row" data-bw-open="${escapeHtml(i.k)}"><span class="n">${n+1}</span><span class="m"><b>${escapeHtml(i.b.block)}</b><small>${escapeHtml(String(i.b.loc||"").replace(/^E\/R\s*/,""))}</small></span>${bwSegs(i)}<span class="c">${i.done}/${i.steps.length}</span><span class="bw-badge ${i.grade[0]}">${bwDText(i)}</span></button>`).join("");
+    }).join("");
+  }else{
+    hint.textContent="기한이 빠른 순입니다. 카드를 누르면 단계 체크 화면이 열립니다.";
+    const ships=[...new Set(infos.map(i=>i.b.ship_no))];
+    const mine=infos.filter(i=>!bwShip||i.b.ship_no===bwShip),byDue=(a,b)=>(a.due||"9999").localeCompare(b.due||"9999")||a.b.seq-b.b.seq;
+    const open=mine.filter(i=>!i.complete).sort(byDue),done=mine.filter(i=>i.complete).sort(byDue);
+    body.innerHTML=`<div class="bw-chips"><button type="button" data-bw-ship="" class="${bwShip?"":"on"}">전체 ${infos.filter(i=>!i.complete).length}</button>${ships.map(sh=>`<button type="button" data-bw-ship="${escapeHtml(sh)}" class="${bwShip===sh?"on":""}">${escapeHtml(sh)}</button>`).join("")}</div>`
+      +(open.length?open.map(bwCard).join(""):`<div class="bw-empty">남은 블록 작업이 없습니다.</div>`)
+      +(done.length?`<button type="button" class="bw-more" data-bw-done>${bwShowDone?"완료한 블록 접기 ▴":`완료한 블록 ${done.length}개 보기 ▾`}</button>${bwShowDone?done.map(bwCard).join(""):""}`:"");
+  }
+  body.querySelectorAll("[data-bw-open]").forEach(el=>el.onclick=()=>bwOpen(el.dataset.bwOpen));
+  body.querySelectorAll("[data-bw-ship]").forEach(el=>el.onclick=()=>{bwShip=el.dataset.bwShip;bwRender()});
+  body.querySelectorAll("[data-bw-step]").forEach(el=>el.onclick=()=>{bwOpenStep=bwOpenStep===el.dataset.bwStep?"":el.dataset.bwStep;bwRender()});
+  body.querySelectorAll("[data-bw-del]").forEach(el=>el.onclick=()=>bwDelete(el.dataset.bwDel));
+  body.querySelectorAll("[data-bw-rate]").forEach(el=>el.onclick=()=>bwSetRate(Number(el.dataset.bwRate)));
+  const back=body.querySelector("[data-bw-back]");if(back)back.onclick=()=>history.back();
+  const more=body.querySelector("[data-bw-done]");if(more)more.onclick=()=>{bwShowDone=!bwShowDone;bwRender()};
+  const range=$("bwRate");if(range)range.oninput=()=>bwSetRate(Number(range.value));
+  const save=$("bwSaveBtn");if(save)save.onclick=bwSave;
+}
+function bwSetRate(v){
+  const range=$("bwRate");if(!range)return;range.value=String(v);$("bwRateOut").textContent=`${v}%`;
+  document.querySelectorAll("#bwBody [data-bw-rate]").forEach(b=>b.classList.toggle("on",Number(b.dataset.bwRate)===v));
+}
+async function showBlock(tab="prio",push=true,sel=""){
+  hideAllMain();showHeader();$("blockApp").classList.remove("hidden");
+  bwTab=tab==="ship"?"ship":"prio";bwSel=sel||"";bwOpenStep="";
+  if(push)pushState({screen:"block",tab:bwTab,sel:bwSel,admin:isAdmin});
+  $("bwBody").innerHTML="";$("bwHint").textContent="";$("bwStatus").textContent="불러오는 중...";
+  await bwLoad(true);$("bwStatus").textContent="";
+  if(bwSel){const b=bwPlan.find(x=>bwKey(x.ship_no,x.block)===bwSel);if(b){const i=bwInfo(b);bwOpenStep=i.next?i.next.wt:""}else bwSel=""}
+  bwRender();window.scrollTo(0,0);
+}
+function bwOpen(k){
+  const b=bwPlan.find(x=>bwKey(x.ship_no,x.block)===k);if(!b)return;
+  const i=bwInfo(b);bwSel=k;bwOpenStep=i.next?i.next.wt:"";$("bwStatus").textContent="";
+  pushState({screen:"block",tab:bwTab,sel:k,admin:isAdmin});bwRender();window.scrollTo(0,0);
+}
+async function bwSave(){
+  const b=bwPlan.find(x=>bwKey(x.ship_no,x.block)===bwSel),st=$("bwFormStatus");if(!b||isGuest)return;
+  const info=bwInfo(b),x=info.steps.find(y=>y.wt===bwOpenStep);if(!x)return;
+  const rate=Number($("bwRate").value)||0,men=Number.parseInt($("bwMen").value,10)||0,date=$("bwDate").value||localToday(),note=$("bwNote").value.trim();
+  if(rate<=0){st.textContent="공정률을 올려 주세요(진행 중 또는 완료).";return}
+  if(men<1){st.textContent="인원을 입력하세요.";return}
+  if(date>localToday()){st.textContent="작업일은 오늘까지만 고를 수 있습니다.";return}
+  const btn=$("bwSaveBtn");btn.disabled=true;st.textContent="저장 중...";
+  const {error}=await supabase.from("production_schedules").insert({work_date:date,ship_type:b.ship_type||"LNG",ship_no:b.ship_no,stage:b.stage,area:b.block,work_type:x.wt,work_method:x.wm,work_name:`${x.wt} ${x.wm}`.trim(),progress_rate:rate,manpower:men,worker_names:[],author_name:currentUserName||"",created_by:currentUserId,...(note?{note}:{})});
+  btn.disabled=false;
+  if(error){st.textContent="저장 실패: "+(error.message||"오류");return}
+  scheduleDataLoadedAt=0;aiCache.ships=null;
+  await bwLoad(true);
+  if(rate>=100){const nx=bwInfo(b).next;bwOpenStep=nx?nx.wt:""}
+  bwRender();$("bwStatus").textContent=rate>=100?`${x.wt} 완료로 기록했습니다.`:`${x.wt} ${rate}%로 기록했습니다.`;
+}
+async function bwDelete(id){
+  if(isGuest||!confirm("이 기록을 삭제할까요?"))return;
+  const {error}=await supabase.from("production_schedules").delete().eq("id",id);
+  if(error){alert("삭제 실패: "+error.message);return}
+  scheduleDataLoadedAt=0;aiCache.ships=null;await bwLoad(true);bwRender();$("bwStatus").textContent="삭제했습니다.";
+}
+function bwCsv(){
+  const all=[];bwLogs.forEach(o=>o.list.forEach(r=>all.push(r)));all.sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at)));
+  const rows=[["작업일","호선","STAGE","블록","단계","작업","공정률(%)","인원","비고","작성자","등록 시각"]];
+  all.forEach(r=>rows.push([r.work_date,r.ship_no,r.stage||"",r.area,r.work_type||"",r.work_method||"",Math.round(Number(r.progress_rate)||0),r.manpower||0,r.note||"",r.author_name||"",r.created_at?new Date(r.created_at).toLocaleString("sv-SE",{timeZone:"Asia/Seoul"}).slice(0,16):""]));
+  const cell=v=>{let t=String(v??"");if(/^[=+\-@]/.test(t))t="'"+t;return /[",\r\n]/.test(t)?`"${t.replace(/"/g,'""')}"`:t};
+  const url=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download=`DKONE-블록작업기록-${localToday()}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+  $("bwStatus").textContent=`기록 ${all.length}건을 내려받았습니다.`;
+}
+/* AI 질문하기: 우선순위작업 · 블록일정을 같은 자료로 답 */
+async function bwAiPriority(q){
+  await bwLoad();if(bwError)return bwError;
+  const asked=(String(q).match(/\d{4}/)||[""])[0];
+  const list=bwPlan.map(bwInfo).filter(i=>!i.complete&&(!asked||String(i.b.ship_no).includes(asked))).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")||a.b.seq-b.b.seq);
+  if(!list.length)return asked?`${asked}호선에 남은 블록 작업이 없습니다.`:"남은 블록 작업이 없습니다.";
+  const cnt={};list.forEach(i=>{cnt[i.grade[1]]=(cnt[i.grade[1]]||0)+1});
+  const out=[`[우선순위작업]${asked?" "+asked+"호선":""} · ${bwMD(localToday())} 기준`,["최긴급","긴급","보통","여유","기한 지남"].filter(g=>cnt[g]).map(g=>`${g} ${cnt[g]}`).join(" · "),""];
+  list.slice(0,30).forEach(i=>out.push(`· [${i.grade[1]}] ${bwDText(i)} ${i.b.ship_no} ${i.b.block} — ${i.due?`${bwMD(i.due)} ${i.dueKind}`:"기한이 모두 지남"} · 진행 ${i.done}/${i.steps.length}${i.next?` · 다음 ${i.next.wt}`:""}`));
+  if(list.length>30)out.push(`… 외 ${list.length-30}건은 우선작업순위 화면에서 확인하세요.`);
+  return out.join("\n");
+}
+async function bwAiBlocks(q){
+  await bwLoad();if(bwError)return bwError;
+  const asked=(String(q).match(/\d{4}/)||[""])[0],list=bwPlan.filter(b=>!asked||String(b.ship_no).includes(asked));
+  if(!list.length)return asked?`${asked}호선으로 등록된 블록 일정이 없습니다.`:"등록된 블록 일정이 없습니다.";
+  const out=[`[블록 일정]${asked?" "+asked+"호선":""} · ${list.length}건`];let ship="";
+  list.forEach(b=>{
+    if(b.ship_no!==ship){ship=b.ship_no;out.push("",`■ ${ship}호선`)}
+    out.push(`· ${b.block} — ${[b.recv_date?`입고 ${bwMD(b.recv_date)}`:"",`${String(b.kind||"").replace(/\s*전$/,"")} ${bwMD(b.d1)}`,b.d2?`${b.parent} 탑재 ${bwMD(b.d2)}`:"",b.d3&&bwDay(b.d3)!==bwDay(b.d1)?`${b.stage==="B11VC"?"F/T":"E11VC 탑재"} ${bwMD(b.d3)}`:""].filter(Boolean).join(" → ")}`);
+  });
+  return out.join("\n");
+}
+$("openBlockBtn").onclick=()=>{bwShip="";showBlock("ship",true)};
+$("openPriorityBtn").onclick=()=>{bwShip="";showBlock("prio",true)};
+$("bwRefreshBtn").onclick=async()=>{$("bwStatus").textContent="불러오는 중...";await bwLoad(true);$("bwStatus").textContent="";bwRender()};
+$("bwCsvBtn").onclick=bwCsv;
+document.querySelectorAll("#blockApp [data-bw-tab]").forEach(t=>t.onclick=()=>{if(bwSel){bwSel="";bwOpenStep=""}bwTab=t.dataset.bwTab;$("bwStatus").textContent="";pushState({screen:"block",tab:bwTab,sel:"",admin:isAdmin});bwRender()});
 
 /* ---------- 초기 실행 ---------- */
 async function initialize(){replaceState({screen:"auth"});$("workDate").value=localToday();setRows([],1);showAuth();const {data}=await supabase.auth.getSession();const session=data.session;if(!session)return;currentUserId=session.user.id;if(await checkCurrentUserAdmin()){isAdmin=true;currentUserName="관리자";startNotificationPolling();replaceState({screen:"home",admin:true});showHome(false);return}const name=await loadMyProfile(session.user.id);if(name){isAdmin=false;await applyGuestMode();currentUserName=name;pwCheck("daily");startNotificationPolling();replaceState({screen:"home",admin:false});showHome(false)}}
@@ -7808,7 +8081,7 @@ const AI_GUIDE=[
   {k:/일일\s*작업|실적/,t:"일일작업 등록",a:"[생산통합지표]에서 호선 → STAGE → 작업을 누르면 등록 화면이 채워진 채로 열립니다.\n작업 인원(반장 이름 체크 또는 인원 수)과 공정률(%)을 적고 [일일작업 등록]을 누릅니다.\nSYSTEM 이 있는 작업은 SYSTEM 항목별로 공정률을 적습니다(100% 는 초록).\n본인이 등록한 기록은 [등록 목록]에서 수정 · 삭제할 수 있습니다."},
   {k:/주간\s*계획/,t:"주간계획 입력",a:"[주간계획입력] → [계획 입력]에서 다음 주 계획을 선종 → 호선 → STAGE → 구역 → 작업 순으로 고르고, 작업 요일 · 본 인원 · 지원 인원 · 비고를 적어 [주간계획 등록]을 누릅니다.\n[계획 목록]에서 주별 · 작성자별로 볼 수 있습니다."},
   {k:/생산\s*통합|지표|공정률\s*보는|공정률\s*확인/,t:"생산통합지표",a:"호선별 · STAGE별 공정률을 봅니다. 선종 → 호선을 고르면 STAGE 카드가 나오고, 카드를 누르면 작업별 공정률이 펼쳐집니다.\n작업을 누르면 그 작업의 일일작업 등록 화면으로 넘어갑니다."},
-  {k:/우선\s*작업|우선\s*순위|pe\s*블록|절점/i,t:"우선작업순위",a:"블록을 PE FINISH(탑재)까지 남은 날 기준으로 최긴급 · 긴급 · 보통 · 여유로 나눠 보여 줍니다.\nD-day 는 실제 날짜 7일 전(목표일) 기준이며, 앱에는 D-40 이내만 나옵니다. [＋ PE 블록 추가]로 블록 일정을 등록합니다."},
+  {k:/우선\s*작업|우선\s*순위|pe\s*블록|절점/i,t:"우선작업순위",a:"작업할 블록을 기한이 빠른 순으로 보여 줍니다. 3일 이내 최긴급 · 7일 이내 긴급 · 14일 이내 보통 · 그 뒤 여유.\n올리기(턴오버) 전 기한이 지난 블록은 상위 단위가 기가에 탑재되기 전을 다음 기한으로 봅니다. 카드를 누르면 단계 체크 화면이 열립니다."},
   {k:/자재|불출|반납|이력\s*카드/,t:"자재관리",a:"[자재관리대장]에서 자재를 골라 [불출 등록] · [반납 등록]을 합니다(반납 때 사진 필수).\n[자재이력카드]에서 점검 주기 · 고장 · 폐기 이력을 봅니다."},
   {k:/업무\s*요청|확인\s*요청|나의\s*업무/,t:"업무요청",a:"[업무요청등록]에서 담당자를 정해 현장 확인이나 작업을 요청합니다. 받은 요청과 처리 결과는 [나의 업무]와 🔔 알림에서 확인합니다."},
   {k:/게시판|공지/,t:"게시판",a:"첫 화면 위 [게시판(공지사항)]에서 공지를 보고, [전체보기]에서 전체 글을 봅니다."},
@@ -7825,13 +8098,13 @@ async function aiAnswer(raw){
   if(/방법|어떻게|사용법|하는\s*법|설명|안내|매뉴얼/.test(q)){const g=AI_GUIDE.find(x=>x.k.test(q));if(g)return `[${g.t}]\n${g.a}`}
   if(aiIsApplied(q))return aiClaude(q);   /* 12-03: 응용 질문은 AI 에게 */
   if(/미비|미완료|미결|남은\s*작업|잔여|안\s*된\s*작업|미착수|못\s*한/.test(q))return aiAnsMissing(q);
-  if(/(블록|블럭)\s*(일정|스케줄)/.test(q))return aiAnsBlocks(q);   /* 디케이원: 블록일정 */
-  if(/우선|긴급|순위|pe\s*블록|블록/i.test(q))return aiAnsPriority(q);
+  if(/(블록|블럭)\s*(일정|스케줄)/.test(q))return bwAiBlocks(q);   /* 디케이원: 블록일정 */
+  if(/우선|긴급|순위|pe\s*블록|블록/i.test(q))return bwAiPriority(q);
   if(/주간|계획/.test(q))return aiAnsWeekly(q);
   if(/일일|실적|작업\s*내역|등록\s*내역/.test(q)||(/오늘|어제|그제|그저께|\d{1,2}\s*[\/월]\s*\d{1,2}/.test(q)&&/작업|등록|투입|인원|한\s*일|했/.test(q)))return aiAnsDaily(q);
   if(/자재|불출|반납|장비|공구/.test(q))return aiAnsLoans(q);
   if(/절점|k\/l|l\/c|s\/t|d\/l|인도|진수|착공/i.test(q))return aiAnsDates(q);
-  if(/일정|스케줄|탑재/.test(q))return aiAnsBlocks(q);   /* 디케이원: 일정 = 블록 일정 */
+  if(/일정|스케줄|탑재/.test(q))return bwAiBlocks(q);   /* 디케이원: 일정 = 블록 일정 */
   if(/공정|진행|진척|현황|퍼센트|%/.test(q))return aiAnsProgress(q);
   if(/^\D*\d{4}\D*$/.test(q)&&/\d{4}/.test(q))return aiAnsProgress(q);   /* 호선 번호만 적으면 공정현황 */
   return aiClaude(q);   /* 12-03: 정해진 질문이 아니면 앱 DATA 를 모아 AI(Claude)에게 */
